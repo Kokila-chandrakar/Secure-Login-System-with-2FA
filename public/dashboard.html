@@ -143,3 +143,14 @@
                 <p>⚠️ Two-Factor Authentication is not enabled. Add an extra layer of security to your account.</p>
                 <button class="btn btn-primary" id="setup2faBtn">Setup 2FA</button>
             </div>
+
+            <div id="setupSection" style="display: none; margin-top: 20px;">
+                <h3>Setup Google Authenticator</h3>
+                <div id="qrContainer" class="qr-container"></div>
+                <div id="secretDiv" class="secret-key"></div>
+                <div>
+                    <input type="text" id="verificationToken" placeholder="Enter 6-digit code" maxlength="6">
+                    <button class="btn btn-success" onclick="verifyAndEnable2FA()">Verify & Enable</button>
+                </div>
+                <div id="setupMessage" class="message"></div>
+            </div>
