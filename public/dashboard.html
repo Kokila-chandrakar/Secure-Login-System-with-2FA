@@ -180,3 +180,10 @@
                         document.getElementById('twofaEnabledSection').style.display = 'none';
                         document.getElementById('twofaDisabledSection').style.display = 'block';
                     }
+                } else {
+                    window.location.href = '/login';
+                }
+            } catch (err) {
+                console.error('Failed to load user data');
+            }
+        }
