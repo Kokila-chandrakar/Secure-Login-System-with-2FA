@@ -167,3 +167,16 @@
                 if (response.ok) {
                     currentUser = await response.json();
                     document.getElementById('username').textContent = currentUser.username;
+
+                    const badge = document.getElementById('twofaBadge');
+                    if (currentUser.twofa_enabled) {
+                        badge.textContent = '🔒 Enabled';
+                        badge.className = 'badge badge-enabled';
+                        document.getElementById('twofaEnabledSection').style.display = 'block';
+                        document.getElementById('twofaDisabledSection').style.display = 'none';
+                    } else {
+                        badge.textContent = '⚠️ Disabled';
+                        badge.className = 'badge badge-disabled';
+                        document.getElementById('twofaEnabledSection').style.display = 'none';
+                        document.getElementById('twofaDisabledSection').style.display = 'block';
+                    }
