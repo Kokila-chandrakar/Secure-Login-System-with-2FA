@@ -200,3 +200,7 @@
                     document.getElementById('setupSection').style.display = 'block';
                     document.getElementById('setup2faBtn').style.display = 'none';
                 }
+            } catch (err) {
+                showMessage('setupMessage', 'Failed to setup 2FA', 'error');
+            }
+        });
