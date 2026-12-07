@@ -187,3 +187,9 @@
                 console.error('Failed to load user data');
             }
         }
+
+        // Setup 2FA
+        document.getElementById('setup2faBtn')?.addEventListener('click', async () => {
+            try {
+                const response = await fetch('/api/setup-2fa', { method: 'POST' });
+                const data = await response.json();
