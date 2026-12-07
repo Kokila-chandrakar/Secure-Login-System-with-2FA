@@ -212,3 +212,11 @@
                 showMessage('setupMessage', 'Please enter a valid 6-digit code', 'error');
                 return;
             }
+
+            try {
+                const response = await fetch('/api/enable-2fa', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token })
+                });
+                const data = await response.json();
