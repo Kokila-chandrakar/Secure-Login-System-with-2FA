@@ -237,3 +237,12 @@
         // Disable 2FA
         async function disable2FA() {
             if (!confirm('Are you sure you want to disable Two-Factor Authentication? This will make your account less secure.')) return;
+
+            try {
+                const response = await fetch('/api/disable-2fa', { method: 'POST' });
+                const data = await response.json();
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert('Failed to disable 2FA');
+                }
