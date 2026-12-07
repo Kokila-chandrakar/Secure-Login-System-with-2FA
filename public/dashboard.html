@@ -229,3 +229,7 @@
                 } else {
                     showMessage('setupMessage', data.error, 'error');
                 }
+            } catch (err) {
+                showMessage('setupMessage', 'Verification failed', 'error');
+            }
+        }
