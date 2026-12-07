@@ -193,3 +193,10 @@
             try {
                 const response = await fetch('/api/setup-2fa', { method: 'POST' });
                 const data = await response.json();
+
+                if (data.qrCode) {
+                    document.getElementById('qrContainer').innerHTML = `<img src="${data.qrCode}" alt="2FA QR Code" style="max-width: 200px;"><p>Scan this QR code with Google Authenticator or any TOTP app</p>`;
+                    document.getElementById('secretDiv').innerHTML = `<strong>Or enter this secret manually:</strong><br>${data.secret}`;
+                    document.getElementById('setupSection').style.display = 'block';
+                    document.getElementById('setup2faBtn').style.display = 'none';
+                }
