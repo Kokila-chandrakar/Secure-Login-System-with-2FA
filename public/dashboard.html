@@ -204,3 +204,11 @@
                 showMessage('setupMessage', 'Failed to setup 2FA', 'error');
             }
         });
+
+        // Verify and enable 2FA
+        async function verifyAndEnable2FA() {
+            const token = document.getElementById('verificationToken').value;
+            if (!token || token.length !== 6) {
+                showMessage('setupMessage', 'Please enter a valid 6-digit code', 'error');
+                return;
+            }
