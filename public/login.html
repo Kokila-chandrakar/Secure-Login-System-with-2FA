@@ -138,3 +138,4 @@
                 const data = await response.json();
 
                 if (data.requiresTwoFactor) {
+                    pendingUserId = data.userId;
