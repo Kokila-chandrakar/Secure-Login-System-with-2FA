@@ -140,3 +140,4 @@
                 if (data.requiresTwoFactor) {
                     pendingUserId = data.userId;
                     document.getElementById('twofaSection').style.display = 'block';
+                    successDiv.textContent = '2FA required. Please enter your authentication code.';
