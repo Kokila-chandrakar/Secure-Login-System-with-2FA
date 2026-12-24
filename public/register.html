@@ -129,6 +129,13 @@
 
                 const data = await response.json();
 
+                 if (data.success) {
+                    successDiv.textContent = data.message;
+                    successDiv.style.display = 'block';
+                    setTimeout(() => {
+
+                
+
                 if (data.success) {
                     successDiv.textContent = data.message;
                     successDiv.style.display = 'block';
